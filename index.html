@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Εισαγωγή στη JavaScript με AI</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#chat {
+    height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #fafafa;
+}
+
+.user {
+    color: blue;
+    margin: 5px 0;
+}
+
+.ai {
+    color: green;
+    margin: 5px 0;
+}
+
+input[type="text"] {
+    width: 75%;
+    padding: 10px;
+}
+
+button {
+    padding: 10px 15px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+alert("Γειά σας");
+</script>
+
+<div class="container">
+    <h1>AI JavaScript Demo</h1>
+
+    <div id="chat"></div>
+
+    <input type="text" id="userInput" placeholder="Γράψτε ένα μήνυμα...">
+    <button onclick="sendMessage()">Αποστολή</button>
+</div>
+
+<script>
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const chat = document.getElementById("chat");
+
+    const message = input.value.trim();
+
+    if (message === "") return;
+
+    chat.innerHTML += `<div class="user"><strong>Εσύ:</strong> ${message}</div>`;
+
+    let response;
+
+    if (message.toLowerCase().includes("γεια")) {
+        response = "Γειά σου! Πώς μπορώ να βοηθήσω;";
+    } else if (message.toLowerCase().includes("javascript")) {
+        response = "Η JavaScript είναι γλώσσα προγραμματισμού για δυναμικές ιστοσελίδες.";
+    } else if (message.toLowerCase().includes("linux")) {
+        response = "Το Linux είναι ένα ισχυρό λειτουργικό σύστημα ανοικτού κώδικα.";
+    } else {
+        response = "Είμαι ένα απλό AI demo. Συνδέστε ένα πραγματικό LLM API για πλήρεις δυνατότητες.";
+    }
+
+    setTimeout(() => {
+        chat.innerHTML += `<div class="ai"><strong>AI:</strong> ${response}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    }, 500);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
